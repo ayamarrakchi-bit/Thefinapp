@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FinPrep">
+<meta name="theme-color" content="#08080f">
+<title>FinPrep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #08080f;
+  --bg2:      #111119;
+  --bg3:      #18181f;
+  --bg4:      #21212c;
+  --bg5:      #2a2a38;
+  --border:   rgba(255,255,255,0.06);
+  --border2:  rgba(255,255,255,0.11);
+  --border3:  rgba(255,255,255,0.18);
+  --text:     #ededf5;
+  --text2:    #8888a8;
+  --text3:    #52526a;
+  --accent:   #7c6af7;
+  --accent-l: #a594ff;
+  --accent-g: rgba(124,106,247,0.15);
+  --teal:     #2dd4b0;
+  --teal-g:   rgba(45,212,176,0.12);
+  --coral:    #f0705a;
+  --coral-g:  rgba(240,112,90,0.12);
+  --amber:    #f5a62a;
+  --amber-g:  rgba(245,166,42,0.12);
+  --green:    #4ade80;
+  --green-g:  rgba(74,222,128,0.12);
+  --pink:     #e879aa;
+  --pink-g:   rgba(232,121,170,0.12);
+  --r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-xl: 26px; --r-2xl: 32px;
+  --safe-t: env(safe-area-inset-top, 44px);
+  --safe-b: env(safe-area-inset-bottom, 20px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{font-size:16px;height:100%}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100dvh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior:none;
+}
+
+/* ─── SCREENS ─── */
+.screen{display:none;flex-direction:column;min-height:100dvh;animation:fadeIn 0.2s ease}
+.screen.active{display:flex}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+
+/* ─── SCROLLABLE CONTENT ─── */
+.scroll-area{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:40px}
+.scroll-area::-webkit-scrollbar{display:none}
+
+/* ─── TOP SAFE AREA ─── */
+.safe-top{height:var(--safe-t)}
+
+/* ─── HOME ─── */
+#home{background:var(--bg)}
+.home-glow{
+  position:fixed;top:-120px;left:50%;transform:translateX(-50%);
+  width:500px;height:400px;
+  background:radial-gradient(ellipse, rgba(124,106,247,0.12) 0%, transparent 70%);
+  pointer-events:none;z-index:0;
+}
+.home-inner{position:relative;z-index:1;padding:0 20px}
+.home-header{padding-top:24px;margin-bottom:32px}
+.logo-row{display:flex;align-items:center;gap:8px;margin-bottom:18px}
+.logo-badge{
+  background:linear-gradient(135deg,var(--accent),var(--teal));
+  border-radius:10px;width:34px;height:34px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:#fff;
+}
+.logo-text{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;letter-spacing:-0.01em}
+.home-title{font-family:'Syne',sans-serif;font-size:30px;font-weight:800;line-height:1.1;letter-spacing:-0.02em;margin-bottom:6px}
+.home-title .hl{color:var(--accent-l)}
+.home-sub{font-size:14px;color:var(--text2);font-weight:300;line-height:1.6}
+
+/* STREAK BAR */
+.streak-bar{
+  background:var(--bg3);border:0.5px solid var(--border2);
+  border-radius:var(--r-xl);padding:18px 20px;margin-bottom:14px;
+  display:flex;align-items:center;gap:14px;
+}
+.streak-icon{
+  width:46px;height:46px;border-radius:14px;
+  background:linear-gradient(135deg,#f5a62a,#f0705a);
+  display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;
+}
+.streak-right{flex:1}
+.streak-lbl{font-size:11px;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;font-weight:500;margin-bottom:2px}
+.streak-val{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;line-height:1}
+.streak-val small{font-size:13px;font-weight:400;color:var(--text2);margin-left:3px}
+.streak-prog-wrap{margin-top:8px}
+.streak-prog-info{display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-bottom:5px}
+.prog-track{height:4px;background:var(--bg5);border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--teal));transition:width .7s cubic-bezier(.34,1.56,.64,1)}
+
+/* SECTION HEADING */
+.sec-head{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin:24px 0 12px}
+
+/* TRACK CARDS GRID */
+.tracks-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.track-card{
+  border-radius:var(--r-lg);padding:18px 16px;cursor:pointer;
+  border:0.5px solid var(--border);
+  transition:transform 0.13s,border-color 0.13s;
+  min-height:116px;display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow:hidden;
+}
+.track-card:active{transform:scale(0.95)}
+.track-card.er{background:linear-gradient(145deg,#151025 0%,#0d0d18 100%);border-color:rgba(124,106,247,0.25)}
+.track-card.vc{background:linear-gradient(145deg,#0e1c18 0%,#090f0d 100%);border-color:rgba(45,212,176,0.2)}
+.track-card.am{background:linear-gradient(145deg,#1c140e 0%,#100c08 100%);border-color:rgba(245,166,42,0.2)}
+.track-card.sh{background:linear-gradient(145deg,#0e1520 0%,#080c12 100%);border-color:rgba(78,140,255,0.2)}
+.track-card-dot{width:10px;height:10px;border-radius:50%;margin-bottom:auto}
+.er .track-card-dot{background:var(--accent)}
+.vc .track-card-dot{background:var(--teal)}
+.am .track-card-dot{background:var(--amber)}
+.sh .track-card-dot{background:#4e8cff}
+.track-card-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;line-height:1.2;margin-top:10px}
+.track-card-count{font-size:11px;color:var(--text3);margin-top:4px}
+.track-card-prog{margin-top:10px}
+.track-mini-bar{height:3px;background:rgba(255,255,255,0.07);border-radius:99px;overflow:hidden;margin-top:4px}
+.track-mini-fill{height:100%;border-radius:99px;transition:width .6s}
+.er .track-mini-fill{background:var(--accent)}
+.vc .track-mini-fill{background:var(--teal)}
+.am .track-mini-fill{background:var(--amber)}
+.sh .track-mini-fill{background:#4e8cff}
+
+/* COMPANIES SECTION */
+.companies-header-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.add-btn{
+  width:32px;height:32px;border-radius:99px;
+  background:var(--accent-g);border:0.5px solid rgba(124,106,247,0.3);
+  color:var(--accent-l);font-size:18px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:transform 0.13s;
+}
+.add-btn:active{transform:scale(0.9)}
+.company-card{
+  background:var(--bg3);border:0.5px solid var(--border);
+  border-radius:var(--r-lg);padding:16px 18px;
+  margin-bottom:10px;cursor:pointer;
+  transition:transform 0.13s,border-color 0.13s;
+  display:flex;align-items:center;gap:14px;
+}
+.company-card:active{transform:scale(0.97)}
+.company-card:hover{border-color:var(--border2)}
+.company-avatar{
+  width:44px;height:44px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-size:16px;font-weight:800;
+  flex-shrink:0;color:#fff;
+}
+.company-info{flex:1;min-width:0}
+.company-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.company-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.status-pill{
+  font-size:10px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;
+  padding:3px 9px;border-radius:99px;
+}
+.status-applied{background:var(--bg5);color:var(--text2)}
+.status-interviewing{background:rgba(124,106,247,0.15);color:var(--accent-l)}
+.status-offer{background:var(--green-g);color:var(--green)}
+.status-rejected{background:var(--coral-g);color:var(--coral)}
+.company-date{font-size:11px;color:var(--text3)}
+.company-arrow{color:var(--text3);font-size:16px;flex-shrink:0}
+.empty-state{
+  text-align:center;padding:36px 20px;
+  border:0.5px dashed var(--border2);border-radius:var(--r-xl);
+}
+.empty-icon{font-size:32px;margin-bottom:10px;opacity:0.5}
+.empty-text{font-size:14px;color:var(--text3);line-height:1.6}
+
+/* ─── QUESTION BANK SCREEN ─── */
+#qbank{background:var(--bg)}
+.qbank-header{
+  padding:20px 20px 0;
+  background:var(--bg);
+  position:sticky;top:0;z-index:10;
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+}
+.back-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;cursor:pointer}
+.back-btn{
+  width:34px;height:34px;border-radius:99px;
+  background:var(--bg3);border:0.5px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text2);font-size:18px;flex-shrink:0;
+}
+.back-label{font-size:15px;font-weight:500;color:var(--text2)}
+.qbank-title{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;letter-spacing:-0.02em;margin-bottom:16px}
+
+/* FILTER PILLS */
+.filter-scroll{
+  display:flex;gap:8px;overflow-x:auto;padding-bottom:14px;
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+.filter-scroll::-webkit-scrollbar{display:none}
+.filter-pill{
+  flex-shrink:0;padding:7px 16px;border-radius:99px;
+  border:0.5px solid var(--border2);background:transparent;
+  color:var(--text2);font-size:13px;font-weight:500;cursor:pointer;
+  transition:all 0.15s;white-space:nowrap;
+  font-family:'DM Sans',sans-serif;
+}
+.filter-pill.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.filter-pill:active{transform:scale(0.95)}
+
+/* QUESTION CARDS */
+.q-list{padding:0 20px}
+.q-item{
+  background:var(--bg3);border:0.5px solid var(--border);
+  border-radius:var(--r-lg);padding:16px 18px;
+  margin-bottom:10px;cursor:pointer;
+  transition:transform 0.13s,border-color 0.13s;
+  display:flex;gap:14px;align-items:flex-start;
+}
+.q-item:active{transform:scale(0.97)}
+.q-item.studied{border-color:rgba(74,222,128,0.2);background:linear-gradient(135deg,var(--bg3),rgba(74,222,128,0.03))}
+.q-check{
+  width:22px;height:22px;border-radius:7px;border:1.5px solid var(--border3);
+  flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;
+  transition:all 0.2s;
+}
+.q-item.studied .q-check{background:var(--green);border-color:var(--green)}
+.q-check-icon{font-size:12px;color:#fff;opacity:0;transition:opacity 0.15s}
+.q-item.studied .q-check-icon{opacity:1}
+.q-body{flex:1;min-width:0}
+.q-text{font-size:14px;line-height:1.5;margin-bottom:8px}
+.q-tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.q-tag{
+  font-size:10px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;
+  padding:3px 9px;border-radius:99px;
+}
+.tag-core{background:var(--green-g);color:var(--green)}
+.tag-tech{background:var(--amber-g);color:var(--amber)}
+.tag-hard{background:var(--coral-g);color:var(--coral)}
+.tag-pitch{background:var(--accent-g);color:var(--accent-l)}
+.q-source{font-size:10px;color:var(--text3)}
+.cat-divider{
+  font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--text3);padding:18px 0 8px;
+}
+
+/* ─── QUESTION DETAIL MODAL ─── */
+#qdetail{background:var(--bg);animation:slideUp 0.25s ease}
+.qdetail-header{
+  padding:20px;background:var(--bg);
+  position:sticky;top:0;z-index:10;
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:0.5px solid var(--border);
+}
+.qdetail-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:24px 20px 60px}
+.qdetail-scroll::-webkit-scrollbar{display:none}
+.qdetail-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.qdetail-q{font-family:'Syne',sans-serif;font-size:21px;font-weight:700;line-height:1.25;margin-bottom:24px;letter-spacing:-0.01em}
+
+.answer-block{
+  background:var(--bg3);border:0.5px solid var(--border2);
+  border-radius:var(--r-lg);padding:20px;margin-bottom:16px;
+}
+.answer-block-label{
+  font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;
+  margin-bottom:12px;display:flex;align-items:center;gap:6px;
+}
+.answer-block-label .dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.intuition .answer-block-label{color:var(--teal)}
+.intuition .dot{background:var(--teal)}
+.technical .answer-block-label{color:var(--accent-l)}
+.technical .dot{background:var(--accent-l)}
+.interview .answer-block-label{color:var(--amber)}
+.interview .dot{background:var(--amber)}
+.answer-block p{font-size:14px;line-height:1.7;color:var(--text2);margin-bottom:10px}
+.answer-block p:last-child{margin-bottom:0}
+.answer-block strong{color:var(--text);font-weight:500}
+.answer-block ul{padding-left:16px;margin-top:6px}
+.answer-block li{font-size:14px;line-height:1.7;color:var(--text2);margin-bottom:4px}
+
+/* NOTES AREA */
+.notes-block{margin-bottom:16px}
+.notes-label{font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);margin-bottom:8px}
+.notes-input{
+  width:100%;background:var(--bg3);border:0.5px solid var(--border2);
+  border-radius:var(--r-md);padding:14px 16px;
+  font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);
+  resize:none;min-height:100px;line-height:1.6;outline:none;
+  transition:border-color 0.15s;
+}
+.notes-input::placeholder{color:var(--text3)}
+.notes-input:focus{border-color:rgba(124,106,247,0.4)}
+
+.mark-btn{
+  width:100%;padding:16px;border-radius:var(--r-lg);
+  background:var(--green-g);border:0.5px solid rgba(74,222,128,0.25);
+  color:var(--green);font-family:'Syne',sans-serif;font-size:15px;font-weight:700;
+  cursor:pointer;transition:all 0.15s;display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.mark-btn:active{transform:scale(0.97)}
+.mark-btn.done{background:rgba(74,222,128,0.08);color:var(--text3);border-color:var(--border)}
+.source-note{font-size:11px;color:var(--text3);text-align:center;margin-top:12px}
+
+/* ─── COMPANY LIST SCREEN ─── */
+#companies{background:var(--bg)}
+.companies-screen-header{
+  padding:20px;background:var(--bg);
+  position:sticky;top:0;z-index:10;
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+}
+
+/* ─── COMPANY DETAIL SCREEN ─── */
+#codetail{background:var(--bg);animation:slideIn 0.22s ease}
+.codetail-header{
+  padding:20px;background:var(--bg);
+  position:sticky;top:0;z-index:10;
+  border-bottom:0.5px solid var(--border);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+}
+.codetail-avatar-row{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.codetail-avatar{
+  width:52px;height:52px;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:#fff;flex-shrink:0;
+}
+.codetail-name{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;letter-spacing:-0.01em}
+.codetail-type{font-size:13px;color:var(--text3);margin-top:2px}
+.codetail-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px 20px 60px}
+.codetail-scroll::-webkit-scrollbar{display:none}
+
+.info-row{display:flex;gap:10px;margin-bottom:14px}
+.info-field{flex:1}
+.info-field label{font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);display:block;margin-bottom:6px}
+.info-select,.info-input-sm{
+  width:100%;background:var(--bg3);border:0.5px solid var(--border2);
+  border-radius:var(--r-md);padding:11px 14px;
+  font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);
+  outline:none;appearance:none;-webkit-appearance:none;
+  transition:border-color 0.15s;
+}
+.info-select:focus,.info-input-sm:focus{border-color:rgba(124,106,247,0.4)}
+
+.field-block{margin-bottom:14px}
+.field-block label{font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);display:block;margin-bottom:6px}
+.field-textarea{
+  width:100%;background:var(--bg3);border:0.5px solid var(--border2);
+  border-radius:var(--r-md);padding:14px 16px;
+  font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);
+  resize:none;min-height:90px;line-height:1.6;outline:none;
+  transition:border-color 0.15s;
+}
+.field-textarea::placeholder{color:var(--text3)}
+.field-textarea:focus{border-color:rgba(124,106,247,0.4)}
+.field-input{
+  width:100%;background:var(--bg3);border:0.5px solid var(--border2);
+  border-radius:var(--r-md);padding:13px 16px;
+  font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);
+  outline:none;transition:border-color 0.15s;
+}
+.field-input::placeholder{color:var(--text3)}
+.field-input:focus{border-color:rgba(124,106,247,0.4)}
+
+/* CONTACTS */
+.contacts-list{margin-bottom:10px}
+.contact-item{
+  background:var(--bg3);border:0.5px solid var(--border);
+  border-radius:var(--r-md);padding:13px 16px;
+  margin-bottom:8px;display:flex;align-items:center;gap:12px;
+}
+.contact-av{
+  width:36px;height:36px;border-radius:10px;
+  background:var(--bg5);display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--text2);flex-shrink:0;
+}
+.contact-info{flex:1;min-width:0}
+.contact-name{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.contact-role{font-size:12px;color:var(--text3);margin-top:1px}
+.contact-del{color:var(--text3);font-size:18px;cursor:pointer;padding:4px;flex-shrink:0}
+.add-contact-row{display:flex;gap:8px;margin-bottom:14px}
+.add-contact-row input{
+  flex:1;background:var(--bg3);border:0.5px solid var(--border2);
+  border-radius:var(--r-md);padding:11px 14px;
+  font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);outline:none;
+}
+.add-contact-row input::placeholder{color:var(--text3)}
+.add-contact-row input:focus{border-color:rgba(124,106,247,0.4)}
+.add-contact-btn{
+  width:44px;height:44px;border-radius:var(--r-md);
+  background:var(--accent-g);border:0.5px solid rgba(124,106,247,0.25);
+  color:var(--accent-l);font-size:20px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:transform 0.13s;
+}
+.add-contact-btn:active{transform:scale(0.92)}
+
+.save-btn{
+  width:100%;padding:16px;border-radius:var(--r-lg);
+  background:linear-gradient(135deg,var(--accent),#5a4fd4);
+  border:none;color:#fff;
+  font-family:'Syne',sans-serif;font-size:15px;font-weight:700;
+  cursor:pointer;transition:transform 0.13s,opacity 0.13s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.save-btn:active{transform:scale(0.97);opacity:0.9}
+.delete-btn{
+  width:100%;padding:14px;border-radius:var(--r-lg);
+  background:transparent;border:0.5px solid var(--coral-g);
+  color:var(--coral);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;
+  cursor:pointer;margin-top:10px;transition:all 0.13s;
+}
+.delete-btn:active{background:var(--coral-g)}
+
+/* ─── ADD COMPANY MODAL ─── */
+#addco{background:var(--bg);animation:slideUp 0.25s ease}
+.addco-header{
+  padding:20px;background:var(--bg);
+  border-bottom:0.5px solid var(--border);
+}
+.addco-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:24px 20px 60px}
+.addco-scroll::-webkit-scrollbar{display:none}
+
+/* ─── HEADER ROW SHARED ─── */
+.header-row{display:flex;align-items:center;justify-content:space-between}
+.hdr-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:800}
+.close-btn{
+  width:34px;height:34px;border-radius:99px;
+  background:var(--bg3);border:0.5px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text2);font-size:18px;cursor:pointer;
+  transition:transform 0.13s;
+}
+.close-btn:active{transform:scale(0.9)}
+
+/* COLOR PICKER */
+.color-picker{display:flex;gap:10px;flex-wrap:wrap}
+.color-swatch{
+  width:36px;height:36px;border-radius:10px;cursor:pointer;
+  border:2px solid transparent;transition:transform 0.13s,border-color 0.13s;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;color:transparent;
+}
+.color-swatch.selected{border-color:#fff;transform:scale(1.1);color:#fff}
+.color-swatch:active{transform:scale(0.95)}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:calc(var(--safe-b) + 20px);left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--bg4);border:0.5px solid var(--border2);
+  border-radius:99px;padding:11px 22px;
+  font-size:13px;font-weight:500;color:var(--text);
+  opacity:0;transition:all 0.3s cubic-bezier(.34,1.56,.64,1);
+  pointer-events:none;z-index:100;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════ HOME ══ -->
+<div id="home" class="screen active">
+  <div class="safe-top"></div>
+  <div class="home-glow"></div>
+  <div class="scroll-area">
+    <div class="home-inner">
+      <div class="home-header">
+        <div class="logo-row">
+          <div class="logo-badge">FP</div>
+          <div class="logo-text">FinPrep</div>
+        </div>
+        <div class="home-title">Interview<br><span class="hl">command centre.</span></div>
+        <div class="home-sub">VC · Equity Research · Asset Management</div>
+      </div>
+
+      <!-- STREAK -->
+      <div class="streak-bar">
+        <div class="streak-icon">🔥</div>
+        <div class="streak-right">
+          <div class="streak-lbl">Day streak</div>
+          <div class="streak-val" id="streak-val">0 <small>days</small></div>
+          <div class="streak-prog-wrap">
+            <div class="streak-prog-info">
+              <span id="studied-count">0 studied today</span>
+              <span id="studied-goal">goal: 5</span>
+            </div>
+            <div class="prog-track"><div class="prog-fill" id="streak-prog" style="width:0%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUESTION BANK -->
+      <div class="sec-head">Question bank</div>
+      <div class="tracks-grid">
+        <div class="track-card er" onclick="openTrack('er')">
+          <div class="track-card-dot"></div>
+          <div>
+            <div class="track-card-name">Equity Research</div>
+            <div class="track-card-count" id="er-count">0 / 0 studied</div>
+            <div class="track-card-prog">
+              <div class="track-mini-bar"><div class="track-mini-fill" id="er-prog" style="width:0%"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="track-card vc" onclick="openTrack('vc')">
+          <div class="track-card-dot"></div>
+          <div>
+            <div class="track-card-name">Venture Capital</div>
+            <div class="track-card-count" id="vc-count">0 / 0 studied</div>
+            <div class="track-card-prog">
+              <div class="track-mini-bar"><div class="track-mini-fill" id="vc-prog" style="width:0%"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="track-card am" onclick="openTrack('am')">
+          <div class="track-card-dot"></div>
+          <div>
+            <div class="track-card-name">Asset Mgmt</div>
+            <div class="track-card-count" id="am-count">0 / 0 studied</div>
+            <div class="track-card-prog">
+              <div class="track-mini-bar"><div class="track-mini-fill" id="am-prog" style="width:0%"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="track-card sh" onclick="openTrack('sh')">
+          <div class="track-card-dot"></div>
+          <div>
+            <div class="track-card-name">Fundamentals</div>
+            <div class="track-card-count" id="sh-count">0 / 0 studied</div>
+            <div class="track-card-prog">
+              <div class="track-mini-bar"><div class="track-mini-fill" id="sh-prog" style="width:0%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMPANIES -->
+      <div class="sec-head" style="margin-top:28px">
+        <div class="companies-header-row">
+          <span>My companies</span>
+          <div class="add-btn" onclick="openAddCo()">+</div>
+        </div>
+      </div>
+      <div id="companies-home-list"></div>
+
+      <div style="height:20px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ QBANK ══ -->
+<div id="qbank" class="screen">
+  <div class="safe-top"></div>
+  <div class="qbank-header">
+    <div class="back-row" onclick="goHome()">
+      <div class="back-btn">‹</div>
+      <span class="back-label">Home</span>
+    </div>
+    <div class="qbank-title" id="qbank-title">Questions</div>
+    <div class="filter-scroll" id="filter-pills"></div>
+  </div>
+  <div class="scroll-area">
+    <div class="q-list" id="q-list"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ Q DETAIL ══ -->
+<div id="qdetail" class="screen">
+  <div class="safe-top"></div>
+  <div class="qdetail-header">
+    <div class="header-row">
+      <div class="back-row" style="cursor:pointer" onclick="closeQdetail()">
+        <div class="back-btn">‹</div>
+        <span class="back-label" id="qdetail-back-label">Back</span>
+      </div>
+    </div>
+  </div>
+  <div class="qdetail-scroll">
+    <div class="qdetail-tags" id="qdetail-tags"></div>
+    <div class="qdetail-q" id="qdetail-q"></div>
+    <div id="qdetail-body"></div>
+    <div class="notes-block">
+      <div class="notes-label">My notes</div>
+      <textarea class="notes-input" id="qdetail-notes" placeholder="Add your notes here…" oninput="saveQNote()"></textarea>
+    </div>
+    <button class="mark-btn" id="mark-btn" onclick="toggleStudied()">
+      <span id="mark-btn-icon">✓</span>
+      <span id="mark-btn-text">Mark as studied</span>
+    </button>
+    <div class="source-note" id="qdetail-source"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ ADD COMPANY ══ -->
+<div id="addco" class="screen">
+  <div class="safe-top"></div>
+  <div class="addco-header">
+    <div class="header-row">
+      <div class="hdr-title">Add company</div>
+      <div class="close-btn" onclick="closeAddCo()">×</div>
+    </div>
+  </div>
+  <div class="addco-scroll">
+    <div class="field-block">
+      <label>Company name</label>
+      <input class="field-input" id="co-name" placeholder="e.g. Partech, BNP Paribas AM…">
+    </div>
+    <div class="field-block">
+      <label>Type</label>
+      <select class="info-select" id="co-type">
+        <option value="VC">Venture Capital</option>
+        <option value="ER">Equity Research</option>
+        <option value="AM">Asset Management</option>
+        <option value="PE">Private Equity</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+    <div class="info-row">
+      <div class="info-field">
+        <label>Status</label>
+        <select class="info-select" id="co-status">
+          <option value="applied">Applied</option>
+          <option value="interviewing">Interviewing</option>
+          <option value="offer">Offer</option>
+          <option value="rejected">Rejected</option>
+        </select>
+      </div>
+      <div class="info-field">
+        <label>Interview date</label>
+        <input type="date" class="info-input-sm" id="co-date">
+      </div>
+    </div>
+    <div class="field-block">
+      <label>Stage</label>
+      <select class="info-select" id="co-stage">
+        <option value="">Not started</option>
+        <option value="Phone screen">Phone screen</option>
+        <option value="1st round">1st round</option>
+        <option value="2nd round">2nd round</option>
+        <option value="Case study">Case study</option>
+        <option value="Final round">Final round</option>
+      </select>
+    </div>
+    <div class="field-block">
+      <label>Colour</label>
+      <div class="color-picker" id="color-picker"></div>
+    </div>
+    <button class="save-btn" onclick="saveNewCo()">Save company</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ COMPANY DETAIL ══ -->
+<div id="codetail" class="screen">
+  <div class="safe-top"></div>
+  <div class="codetail-header">
+    <div class="header-row">
+      <div class="back-row" style="cursor:pointer" onclick="closeCoDet()">
+        <div class="back-btn">‹</div>
+        <span class="back-label">Companies</span>
+      </div>
+    </div>
+    <div style="margin-top:14px">
+      <div class="codetail-avatar-row">
+        <div class="codetail-avatar" id="codet-avatar"></div>
+        <div>
+          <div class="codetail-name" id="codet-name"></div>
+          <div class="codetail-type" id="codet-type"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="codetail-scroll">
+    <div class="info-row">
+      <div class="info-field">
+        <label>Status</label>
+        <select class="info-select" id="codet-status" onchange="autoSaveCo()">
+          <option value="applied">Applied</option>
+          <option value="interviewing">Interviewing</option>
+          <option value="offer">Offer</option>
+          <option value="rejected">Rejected</option>
+        </select>
+      </div>
+      <div class="info-field">
+        <label>Stage</label>
+        <select class="info-select" id="codet-stage" onchange="autoSaveCo()">
+          <option value="">Not started</option>
+          <option value="Phone screen">Phone screen</option>
+          <option value="1st round">1st round</option>
+          <option value="2nd round">2nd round</option>
+          <option value="Case study">Case study</option>
+          <option value="Final round">Final round</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-block">
+      <label>Interview date</label>
+      <input type="date" class="field-input" id="codet-date" oninput="autoSaveCo()">
+    </div>
+    <div class="field-block">
+      <label>About the firm (strategy, culture, key people)</label>
+      <textarea class="field-textarea" id="codet-about" placeholder="What do you know about this firm? AUM, strategy, key partners…" style="min-height:110px" oninput="autoSaveCo()"></textarea>
+    </div>
+    <div class="field-block">
+      <label>My prep notes</label>
+      <textarea class="field-textarea" id="codet-prep" placeholder="Specific prep for this firm — likely questions, angles to emphasise, research…" style="min-height:120px" oninput="autoSaveCo()"></textarea>
+    </div>
+    <div class="field-block">
+      <label>Contacts</label>
+      <div class="contacts-list" id="codet-contacts"></div>
+      <div class="add-contact-row">
+        <input id="codet-contact-name" placeholder="Name">
+        <input id="codet-contact-role" placeholder="Role / LinkedIn">
+        <div class="add-contact-btn" onclick="addContact()">+</div>
+      </div>
+    </div>
+    <button class="save-btn" onclick="saveCoDet()">Save changes</button>
+    <button class="delete-btn" onclick="deleteCo()">Delete company</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════ DATA ═══════════════════════════
+const QUESTIONS = {
+er:[
+  {id:'er1',cat:'Fit & motivation',q:'Why equity research and not banking or asset management?',tag:'core',source:'M&I, WSO',
+   intuition:'Interviewers want to hear that you are drawn to <strong>forming and defending an independent view</strong> on a company, not just executing transactions. The key word is "opinion" — ER analysts go on record with buy/sell ratings.',
+   technical:'Structure your answer: (1) genuine interest in fundamental analysis and sector deep-dives, (2) you want to communicate investment ideas publicly and build a track record of calls, (3) the role matches how you think — bottoms-up, company-specific. Avoid vague "I love markets" answers.',
+   interview:'Say something like: "I want to develop deep expertise in a sector and be accountable for a public view. Equity research gives me that — I build a thesis, publish it, and live with the outcome."'},
+  {id:'er2',cat:'Fit & motivation',q:'What sector would you cover, and why?',tag:'core',source:'WSO, Glassdoor',
+   intuition:'Pick a sector you genuinely know something about — ideally where you have an edge, like a technical background, prior internship, or just deep reading. Interviewers test whether your passion is real.',
+   technical:'Name the sector, give 2–3 reasons (structural growth, interesting valuation dynamics, your background), then mention 1–2 specific companies you follow. Show you already think like an analyst.',
+   interview:'Example: "I would cover European fintech. I follow Adyen, Worldline, and Nexi closely. The sector has fascinating valuation complexity — high-growth names trade on revenue multiples while legacy processors trade on EV/EBITDA, so the comp set work is genuinely hard."'},
+  {id:'er3',cat:'Fit & motivation',q:'Sell-side vs buy-side research — what is the difference?',tag:'core',source:'M&I',
+   intuition:'Sell-side analysts work at banks and write reports for clients (fund managers). Buy-side analysts work at funds and consume those reports to make actual investment decisions. Sell-side = publish opinions; buy-side = act on opinions.',
+   technical:'Sell-side: produces research reports, earnings models, and price targets; revenue comes from commissions and corporate access. Buy-side: internal research supporting portfolio decisions; performance measured by P&L, not report volume. Key tension: sell-side has conflicts of interest (they also do banking for the companies they cover).',
+   interview:'Show you understand the incentive structures. "Sell-side research is shaped partly by client relationships, which is why buy-side analysts do their own work on top of it."'},
+  {id:'er4',cat:'Valuation',q:'Walk me through a DCF valuation.',tag:'core',source:'Goldman Glassdoor, WSO, CFI',
+   intuition:'A DCF answers: "what is this business worth today, based on all the cash it will ever generate in the future?" You project future cash flows, then discount them back to today because money now is worth more than money later.',
+   technical:'Step 1 — Project free cash flows (5–10 years): Revenue × EBIT margin → EBIT → NOPAT → add D&A → subtract capex and ΔWorking Capital = FCF. Step 2 — Terminal value: either Gordon Growth (FCF × (1+g) / (WACC−g)) or exit multiple (EBITDA × multiple). Step 3 — Discount everything at WACC. Step 4 — Subtract net debt to get equity value. Divide by shares outstanding for price per share.',
+   interview:'Always mention sensitivity analysis on WACC and terminal growth rate. "A DCF is only as good as your assumptions, so I always show a sensitivity table around the two variables that move the value most."'},
+  {id:'er5',cat:'Valuation',q:'Main valuation methods — pros and cons?',tag:'core',source:'CFI, WSO',
+   intuition:'Three main methods: DCF (intrinsic), Comparable Companies/Comps (relative, public), Precedent Transactions (relative, M&A deals). Think of them as three different ways to estimate the same thing — a healthy answer uses all three.',
+   technical:'DCF: pros — intrinsic, captures future growth; cons — garbage in garbage out, very sensitive to WACC and terminal assumptions. Comps: pros — market-based, quick; cons — ignores company-specific story, requires truly comparable peers. Precedents: pros — includes control premium; cons — stale data, deal context changes value. Bankers show a "football field" chart with all three ranges.',
+   interview:'"I would triangulate all three methods. If my DCF shows €50 but comps show €35 and precedents show €55, the gap tells me something — either the market is mispricing, or my DCF assumptions are wrong."'},
+  {id:'er6',cat:'Valuation',q:'When would you NOT use a DCF?',tag:'tech',source:'CFI',
+   intuition:'A DCF requires stable, predictable cash flows. If a business has no earnings, wildly unpredictable cash flows, or its value is primarily in assets (not earnings), DCF breaks down.',
+   technical:'Avoid DCF for: (1) early-stage startups with no revenue — use revenue multiples or VC method instead; (2) financial companies like banks — cash flow is not a meaningful concept, use P/E or P/Book; (3) cyclical companies at the peak or trough of a cycle — normalised earnings needed; (4) turnarounds — too uncertain; (5) real estate — use cap rates and NAV.',
+   interview:'"For a bank, I would never use a DCF. I would use P/E and P/Book, because a bank\'s \'cash flow\' is meaningless — lending is both revenue and expense. For a pre-revenue startup, the VC method or revenue multiples make more sense."'},
+  {id:'er7',cat:'Valuation',q:'Can enterprise value be less than equity value? When?',tag:'hard',source:'CFI',
+   intuition:'EV = Equity Value + Net Debt. If a company has more cash than debt (net cash), then EV < Equity Value. This is more common than people think — think of cash-rich tech companies.',
+   technical:'EV = Market Cap + Total Debt − Cash & Equivalents. If Cash > Debt, the net debt term is negative, so EV < Market Cap. Example: company has market cap of €1B, zero debt, and €200M cash → EV = €800M. This means the market is implicitly valuing the operating business at €800M.',
+   interview:'"Yes — any company with a net cash position. Apple for many years had so much cash that its EV was materially below its market cap. This is why EV-based multiples like EV/EBITDA are more appropriate for cross-company comparisons than price-based ones."'},
+  {id:'er8',cat:'Valuation',q:'Why is EBITDA criticized? What does it ignore?',tag:'tech',source:'CFI (Buffett)',
+   intuition:'EBITDA strips out depreciation as if it is not real. But depreciation reflects real assets wearing out. Buffett calls it "earnings before bad stuff" — it makes companies look more profitable than they are.',
+   technical:'EBITDA ignores: (1) Capital expenditure — you must keep spending to maintain assets; (2) Working capital changes — cash can be tied up in receivables; (3) Taxes — which are very real; (4) Interest — relevant for equity holders. Better alternatives: Free Cash Flow (operating cash flow − capex), or EBITA (keeps amortisation in). Charlie Munger: "People who use EBITDA are either trying to deceive you or deceive themselves."',
+   interview:'"EBITDA is useful for comparing operating profitability across capital structures, but I never confuse it with cash generation. A capital-intensive company with 20% EBITDA margin might generate very little actual cash after capex."'},
+  {id:'er9',cat:'Financial statements',q:'How do the three financial statements link together?',tag:'core',source:'WSO, Goldman Glassdoor',
+   intuition:'The income statement shows profit. The cash flow statement reconciles profit to actual cash. The balance sheet shows what the company owns and owes at a snapshot in time. Net income flows from the P&L into retained earnings on the balance sheet, and into cash flow from operations.',
+   technical:'Net income → Cash flow statement (starting point for indirect method). Add back non-cash charges (D&A), adjust for working capital changes → Operating cash flow. Capex goes in investing activities. Balance sheet: cash on B/S = ending cash on CF statement. Retained earnings on equity = prior retained earnings + net income − dividends. Always: Assets = Liabilities + Equity.',
+   interview:'"The three statements are one system. I always check that my model balances — if it does not, there is an error somewhere in the links."'},
+  {id:'er10',cat:'Financial statements',q:'Forgot to record €10 of depreciation — impact on all 3 statements?',tag:'hard',source:'WSO real interview',
+   intuition:'Depreciation reduces profit (income statement), reduces the book value of assets (balance sheet), and is added back as a non-cash charge on the cash flow statement. If you forget it, everything is slightly overstated.',
+   technical:'Income statement: EBIT overstated by €10, assuming 25% tax rate → net income overstated by €7.50. Cash flow statement: net income is €7.50 too high, but D&A add-back is €10 too low → operating cash flow understated by €2.50 (the tax shield difference). Balance sheet: PP&A overstated by €10 (not written down); retained earnings overstated by €7.50; deferred tax liability overstated by €2.50 → assets and liabilities+equity both off but balanced.',
+   interview:'"This is a classic three-statement integrity question. The key is tracking the tax effect — the impact on cash flow is not the full €10 but net of the tax shield."'},
+  {id:'er11',cat:'Stock pitch',q:'Pitch me a stock — full buy or sell thesis.',tag:'pitch',source:'WSO, M&I — prepare 2–4 pitches with consistent methodology',
+   intuition:'A stock pitch is a structured argument for why a company is mispriced. Think of it like a courtroom argument: you have a verdict (buy/sell), evidence (financials, competitive position), and an anticipated rebuttal (risks you acknowledge).',
+   technical:'Structure: (1) Company overview — 2 sentences, what it does and its market. (2) Investment thesis — 2–3 specific reasons why it is mispriced. (3) Valuation — DCF, comps, or both; your target price and upside. (4) Catalysts — what will close the gap between price and value, and when? (5) Risks — what are the top 2–3 risks and why are you comfortable with them?',
+   interview:'Example company: Dassault Systèmes (DSY FP). A buy thesis: transition to subscription model depresses near-term margins but creates higher-quality recurring revenue; market is over-penalising the transition; EV/FCF on normalised margins looks attractive vs peers like PTC and Autodesk. Key catalyst: margin recovery over 2025–2026.'},
+  {id:'er12',cat:'Stock pitch',q:'Walk me through a comparable companies analysis.',tag:'tech',source:'WSO, CFI',
+   intuition:'Comps answer: "what are similar public companies trading at, and how does our company compare?" It is a reality check for your DCF — the market\'s collective opinion on valuation.',
+   technical:'Steps: (1) Build a universe of truly comparable peers (same sector, size, growth profile, geography). (2) Collect market data: market cap, enterprise value. (3) Calculate metrics: EV/EBITDA, EV/Revenue, P/E, EV/EBIT — use forward (NTM) estimates not trailing. (4) Build a scatter plot or table. (5) Apply median or selected range to your company\'s metrics. Common mistake: including companies that are not actually comparable just to have more data points.',
+   interview:'"The hardest part of comps is picking the right peer group. I would rather have 4 truly comparable companies than 10 that dilute the analysis."'},
+  {id:'er13',cat:'Stock pitch',q:'Your valuation assumptions are too aggressive — defend them.',tag:'hard',source:'Jefferies Glassdoor',
+   intuition:'This is not a trap — the interviewer wants to see that you can defend your work calmly and with intellectual honesty. The worst answer is to immediately back down.',
+   technical:'First, understand the pushback precisely: is it the revenue growth rate, the margin assumption, the discount rate, or the terminal value? Then either: (a) defend with evidence — comparable historical margins for the sector, management guidance, analyst consensus; or (b) concede the specific point but show the impact in a sensitivity table — "if you haircut my EBIT margin by 200bps, the target price goes from €55 to €48, still 15% upside."',
+   interview:'"I would walk the interviewer through my sensitivity table and say: my base case uses X because of Y evidence. If you disagree, here is what the stock looks like under your assumptions — and I still have a buy."'},
+],
+vc:[
+  {id:'vc1',cat:'Fit & motivation',q:'Why VC and not PE, banking, or founding your own startup?',tag:'core',source:'M&I, WSO',
+   intuition:'VC is about pattern recognition at the earliest stages — you help build companies, not just finance them. The honest answer involves genuine curiosity about technology and innovation, not just financial returns.',
+   technical:'Key differentiators: VC vs PE — earlier stage, minority stakes, less leverage, more qualitative judgment; VC vs banking — no transaction execution, you hold long-term; VC vs founding — you want breadth across many companies and themes, not depth in one. The best answers show you have already been doing VC-like thinking (angel investing, startup involvement, deep sector research).',
+   interview:'"I am drawn to the combination of market analysis and company building. I want to help founders at the stage where the right introduction or framework can actually change the outcome — which is specific to early-stage VC."'},
+  {id:'vc2',cat:'Fit & motivation',q:'What sectors or themes excite you most for VC investment right now?',tag:'core',source:'M&I, WSO — market views are a top priority',
+   intuition:'This tests whether you have genuine convictions, not just rehearsed talking points. Pick 1–2 themes you have actually thought deeply about, and have a specific company or market dynamic to support your view.',
+   technical:'Strong answers in 2025: AI infrastructure and vertical AI agents; climate tech and energy transition (especially in Europe given energy security focus); defence tech (growing fast in France/Europe); B2B SaaS with genuine AI differentiation. Show you understand where we are in the cycle for each theme — are valuations rich or attractive? What is the exit environment?',
+   interview:'"I am most excited about vertical AI agents — AI built for a specific workflow in a specific industry. The wave of horizontal AI tools is maturing; the next value creation happens in deployment. I follow companies like Pennylane in fintech and Alan in health."'},
+  {id:'vc3',cat:'Fit & motivation',q:'Tell me about a startup you\'ve been following closely.',tag:'core',source:'M&I, WSO',
+   intuition:'Do not pick a famous company everyone knows (Mistral, Alan). Pick something slightly less obvious that shows you do original research. Show you understand the business model, competitive dynamics, and what the key risks are.',
+   technical:'Structure: what the company does, why the market is interesting, what their edge is, what stage/round they are at (if known), what would make you invest or pass. Ideally pick a company in the fund\'s portfolio or thesis area.',
+   interview:'Research the fund\'s portfolio before the interview. If they backed a B2B SaaS company in HR tech, follow 3 companies in that space so you have informed views.'},
+  {id:'vc4',cat:'Investment judgment',q:'€1M to invest in one European startup today — which one?',tag:'pitch',source:'M&I, WSO',
+   intuition:'This is your investment pitch. Pick a company you genuinely believe in, and show your reasoning. The point is not the answer — it is the quality of your thinking.',
+   technical:'Structure: (1) Why this sector now. (2) Why this company specifically — team, product, traction. (3) What stage/round and why that entry point makes sense. (4) What the exit path looks like and what return profile you expect. (5) Key risk and why you are comfortable.',
+   interview:'Have a prepared answer for this before any VC interview. Research the fund\'s portfolio to avoid pitching one of their existing investments.'},
+  {id:'vc5',cat:'Investment judgment',q:'What makes a good VC investment? What criteria do you use?',tag:'core',source:'M&I',
+   intuition:'The VC framework is: great team in a large market with a defensible product and early evidence of traction. But the ranking of these factors changes by stage — at pre-seed, team dominates; at Series B, traction dominates.',
+   technical:'Key criteria: (1) Team — founder-market fit, complementarity, resilience, evidence of ability to recruit; (2) Market — large enough for a venture return (>€1B TAM minimum), growing, not yet locked up by incumbents; (3) Product — does it solve a real pain point, what is the distribution strategy, how defensible is it; (4) Traction — at early stages: engagement metrics, retention, NPS; later: ARR growth, NRR, burn multiple; (5) Business model — unit economics, payback period, gross margins.',
+   interview:'"At seed, I weight team most heavily — the product will change three times before PMF. At Series B, I weight traction: if NRR is below 110% in B2B SaaS, I need a very specific reason why."'},
+  {id:'vc6',cat:'Investment judgment',q:'How do you evaluate a founding team?',tag:'tech',source:'M&I',
+   intuition:'VCs bet on people as much as ideas. The question is: can this specific team navigate the chaos of building a startup, attract talent, and adapt when the original plan fails?',
+   technical:'Signals to look for: (1) Domain expertise — why are they uniquely positioned to solve this? (2) Prior experience — have they built something before? (3) Complementarity — technical + commercial; (4) Resilience signals — how have they responded to adversity in the conversation? (5) Conviction — do they have a clear, defensible point of view on the market? (6) Recruiting magnet — who have they already attracted to the team?',
+   interview:'"I also pay attention to how a founder handles pushback in the pitch meeting. The ones who listen, engage, and update their thinking in real time are often better operators than those who just repeat their deck."'},
+  {id:'vc7',cat:'Investment judgment',q:'Walk me through market sizing — TAM, SAM, SOM.',tag:'tech',source:'M&I, WSO',
+   intuition:'TAM = total addressable market if you captured everything. SAM = the slice you can realistically reach with your model. SOM = the slice you will realistically capture in 3–5 years. Investors care most about SAM and whether SOM is meaningful.',
+   technical:'Two approaches: top-down (take industry data, apply penetration rates) and bottoms-up (number of potential customers × average contract value). Bottoms-up is more credible. Example: B2B HR software in France. France has ~1.5M SMEs. Target segment: 50–500 employees = ~100,000 companies. Average ACV = €5,000. SAM = €500M. At 5% market share in 5 years, SOM = €25M ARR.',
+   interview:'"I always prefer bottoms-up sizing. Top-down numbers from industry reports often include segments you cannot actually reach. Show me 100,000 potential customers and €5K ACV, and I believe €500M SAM more than a Gartner report."'},
+  {id:'vc8',cat:'VC mechanics',q:'Pre-money vs post-money valuation — walk through a cap table example.',tag:'core',source:'M&I, WSO',
+   intuition:'Pre-money = company value before investment. Post-money = company value after the cash comes in. Post-money = pre-money + new investment. Your ownership % = your investment / post-money valuation.',
+   technical:'Example: Startup raises €5M at €20M pre-money. Post-money = €25M. Investor owns €5M / €25M = 20%. Founders go from 100% to 80%. Now at Series A: raises €15M at €60M pre-money (€75M post-money). Series A investor owns 20%. Founders and seed investor both dilute proportionally. A basic cap table tracks each shareholder\'s shares and %, updated at each round.',
+   interview:'"The key confusion people have is the word \'at\' — \'raising at €20M\' almost always means pre-money in Europe. Always clarify whether a valuation is pre or post before doing any ownership math."'},
+  {id:'vc9',cat:'VC mechanics',q:'Explain dilution across funding rounds with numbers.',tag:'tech',source:'M&I',
+   intuition:'Every time new shares are issued, existing shareholders own a smaller % of the same pie (if the pie is growing). Dilution is not necessarily bad — 10% of a €1B company is better than 100% of a €10M one.',
+   technical:'Simple example: Founder starts with 1,000 shares = 100%. Seed: issues 250 new shares to investor → founder = 1000/1250 = 80%. Series A: issues 300 more shares → founder = 1000/1550 = 64.5%. Series B: options pool added (200 shares) + 400 new investor shares → founder = 1000/2150 = 46.5%. Total dilution ~54% across three rounds — typical for a funded startup reaching Series B.',
+   interview:'"This is why founder dilution management matters. ESOP pools are often created just before a round, which dilutes founders and existing investors, not the new investor — founders should understand this."'},
+  {id:'vc10',cat:'VC mechanics',q:'What are liquidation preferences and why do they matter?',tag:'tech',source:'M&I',
+   intuition:'In an exit, investors get paid before founders — but by how much? Liquidation preferences define that. In a great exit, they are irrelevant. In a bad exit, they are everything.',
+   technical:'1× non-participating: investor gets back their money first, then converts to equity to share the rest if that is better. Most founder-friendly. 1× participating: investor gets money back AND shares in the remaining proceeds — double-dip. Worst for founders. Example: €10M invested at 1× participating into a company sold for €30M. Investor takes €10M first, then gets their pro-rata share of the remaining €20M. At 25% ownership: total = €10M + €5M = €15M. Non-participating at 25%: takes max(€10M, 25% × €30M = €7.5M) → takes €10M.',
+   interview:'"Participating preferences were rare in good markets but come back in down rounds. Any founder should understand that a €50M exit with 2× participating preferences for investors who put in €30M can leave founders with almost nothing."'},
+  {id:'vc11',cat:'VC mechanics',q:'Rule of 40 and SaaS metrics VCs use in diligence.',tag:'hard',source:'M&I — SaaS/ARR explicitly listed',
+   intuition:'Rule of 40: a healthy SaaS company should have (revenue growth rate + profit margin) ≥ 40. It balances growth against efficiency. A company growing at 80% can lose money; one growing at 10% better be profitable.',
+   technical:'Key metrics: ARR (Annual Recurring Revenue) — baseline; MoM or YoY growth; NRR (Net Revenue Retention) — expansion minus churn, >120% is excellent; Gross margin — target >70% for SaaS; CAC/LTV ratio — LTV should be >3× CAC; Payback period — months to recover CAC, <12 months is strong; Burn multiple — net burn / net new ARR, <1× is efficient; Magic number — efficiency of sales spend. Rule of 40 = ARR growth % + free cash flow margin %.',
+   interview:'"I would look at NRR first. It tells me if the product is genuinely solving a problem — customers who get value expand. A company with 130% NRR can grow without acquiring a single new customer."'},
+  {id:'vc12',cat:'VC mechanics',q:'How do you value a pre-revenue startup?',tag:'hard',source:'WSO real interview, M&I',
+   intuition:'You cannot use DCF or comps (no revenue). Instead: VC method — work backwards from the target exit value. Scorecard method — benchmark against comparable seed deals. Berkus method — assign value to specific milestones. Ultimately it is part art, part market convention.',
+   technical:'VC method: target exit in 5 years at €200M (10× revenue if SaaS). Apply target ownership (20%). Required post-money = €200M / (target MoM × target ownership). If VC wants 10× return and owns 20% in an exit of €200M → VC makes €40M → needed investment = €4M. Post-money = €20M → pre-money = €16M. Most seed deals in France today: €1–3M raised at €6–15M pre-money.',
+   interview:'"Pre-revenue valuations are essentially a negotiation anchored by market convention. The VC method gives you a framework, but the actual number is set by the competitive tension in the round and the quality of the team."'},
+  {id:'vc13',cat:'French VC ecosystem',q:'Explain the French VC ecosystem — key players, dynamics, and what sets it apart.',tag:'core',source:'Bpifrance, Peony, FTJ, OECD 2024–2025 (verified)',
+   intuition:'France has become Europe\'s most dynamic startup ecosystem after the UK, driven by a combination of public sector support (Bpifrance), a strong engineering talent base (Polytechnique, CentraleSupélec), and a growing cohort of successful serial entrepreneurs.',
+   technical:'Key players by stage: Seed/Series A — Alven, Partech, Serena, Breega, Elaia, XAnge, Kima. Growth — Eurazeo, Idinvest (now Tikehau), Cathay Innovation. Public investor — Bpifrance (invested >€10.5B in French startups 2013–2023, backed 11 of 31 French unicorns). 2024–2025 dynamics: AI dominated — 23% of rounds were AI companies, 43% of total capital raised. Mistral AI alone represented ~25% of all French startup capital in 2025. Other hot sectors: defence tech (Helsing, Preligens), climate, health. Exit environment remains challenging (IPO window largely closed). France-specific: strong state support but slower private market development vs UK/US; grandes écoles network matters for deal flow.',
+   interview:'"I would highlight the structural importance of Bpifrance as a market maker — it co-invests at every stage and de-risks rounds for private investors. This public-private model is very specific to France and creates deal flow dynamics that do not exist in the US."'},
+],
+am:[
+  {id:'am1',cat:'Fit & motivation',q:'Why asset management and not hedge funds or equity research?',tag:'core',source:'M&I, Financial Edge',
+   intuition:'Asset management suits people who want to construct portfolios over long time horizons, manage client relationships, and think across asset classes. It is less about single-stock alpha than about portfolio-level thinking.',
+   technical:'Differentiate clearly: vs hedge funds — AM is long-only (mostly), lower leverage, longer horizon, client-facing; vs equity research — AM makes the actual investment decision rather than writing reports for others; vs banking — AM is about managing money, not advising on transactions. Emphasise: you want accountability for a portfolio, you are interested in macroeconomics and asset allocation, not just single stocks.',
+   interview:'"I want to manage capital directly and be responsible for long-term portfolio outcomes. Asset management gives me both the breadth — thinking across equities, fixed income, and allocation — and the client relationship dimension that I find genuinely interesting."'},
+  {id:'am2',cat:'Fit & motivation',q:'Active vs passive management — difference and your view?',tag:'core',source:'M&I, Student Room',
+   intuition:'Active: a human (or team) picks stocks or bonds trying to beat the market. Passive: you just buy the whole market via an index fund at minimal cost. The decades-long debate: after fees, most active managers underperform the index.',
+   technical:'Arguments for active: market inefficiencies exist (especially in small caps, emerging markets, less-covered areas); skilled managers can generate alpha; active management provides price discovery for the whole market. Arguments for passive: Sharpe\'s arithmetic of active management — the average active manager must underperform by the amount of their fees; behavioural biases hurt active managers; index funds compound efficiently. The nuanced answer: passive is superior for large-cap developed markets; active can add value in illiquid, less efficient markets.',
+   interview:'"In large-cap European equities, the evidence for consistent active outperformance is weak. But in small-cap or emerging markets, the market is less efficient and skilled fundamental analysis can add real value. I find the active vs passive debate is actually a question about market efficiency by segment."'},
+  {id:'am3',cat:'Portfolio & markets',q:'A client gives you €1M to invest. What do you do?',tag:'core',source:'Student Room (exact question), M&I',
+   intuition:'Before investing anything, you need to understand the client. This is the most important lesson in portfolio management — suitability. The portfolio is built for the client\'s needs, not yours.',
+   technical:'Questions to ask first: (1) Investment horizon — 2 years or 30 years? (2) Risk tolerance — can they absorb a 30% drawdown emotionally and financially? (3) Income needs — do they need distributions? (4) Tax situation — capital gains sensitivity? (5) Existing assets — what is this €1M alongside? Then: build an asset allocation based on those answers. Conservative 60-year-old: 50% bonds, 30% equities, 20% alternatives. Aggressive 30-year-old: 80% equities, 15% alternatives, 5% cash.',
+   interview:'"I would never invest the money before asking five questions. The portfolio is not about my views — it is about the client\'s situation. A 30-year retirement account and a 2-year house deposit are both €1M but require completely different portfolios."'},
+  {id:'am4',cat:'Portfolio & markets',q:'Alpha vs beta — what are they and how do you generate alpha?',tag:'tech',source:'M&I, Student Room',
+   intuition:'Beta is the return you get for free by owning the market — it is systematic risk exposure. Alpha is the return above and beyond what the market delivered, attributable to skill. Most returns are beta dressed up as alpha.',
+   technical:'CAPM: Expected Return = Rf + β × (Rm − Rf) + α. Beta measures sensitivity to market moves (β=1 moves with market; β=1.5 moves 50% more). Alpha is the intercept — positive means manager added value beyond market exposure. How to generate alpha: information edge (research, proprietary data), analytical edge (better models), behavioural edge (exploiting others\' biases), structural edge (accessing illiquid premiums). Fama-French factors: size premium (small beats large), value premium (cheap beats expensive). Many "alpha" strategies are actually just loading on known factors.',
+   interview:'"Most alpha claims are actually just undisclosed factor exposures. Before attributing any outperformance to skill, I would run a factor regression to strip out market, size, value, and momentum exposures."'},
+  {id:'am5',cat:'Portfolio & markets',q:'Sharpe ratio — what is it and how do you use it?',tag:'tech',source:'Student Room, WSO',
+   intuition:'The Sharpe ratio measures return per unit of risk. A portfolio returning 10% with low volatility is better than one returning 12% with massive swings. Sharpe lets you compare the two on a like-for-like basis.',
+   technical:'Sharpe = (Portfolio Return − Risk-Free Rate) / Standard Deviation of Returns. Interpretation: above 1 is generally good; above 2 is excellent; below 0.5 is weak. Limitations: uses standard deviation as the risk measure (symmetric — does not distinguish upside from downside volatility); assumes returns are normally distributed (they are not — fat tails exist); backward-looking. Better alternatives: Sortino ratio (uses downside deviation only); Calmar ratio (return / max drawdown); Information ratio (active return / tracking error).',
+   interview:'"I use Sharpe as a first-pass comparison tool, but I always also look at max drawdown and the Sortino ratio. A fund with a great Sharpe but catastrophic drawdown in 2008 was taking tail risk that Sharpe could not see."'},
+  {id:'am6',cat:'Portfolio & markets',q:'Bond duration — what is it and what happens when rates rise?',tag:'tech',source:'M&I',
+   intuition:'Duration measures how sensitive a bond\'s price is to interest rate changes. Think of it as the bond\'s "age" in risk terms. A 10-year bond is much more sensitive to rate moves than a 2-year bond.',
+   technical:'Macaulay duration: weighted average time to receive cash flows. Modified duration: % price change for 1% change in yield. Rule of thumb: if modified duration = 7, a 1% rate rise → bond price falls ~7%. Why? Bond prices and yields move inversely — if new bonds pay more, your old bond is worth less. Long-duration bonds (30-year govvies) are most affected. Convexity: the relationship is not perfectly linear — duration underestimates price gains and overestimates losses when rates change a lot.',
+   interview:'"In 2022, when the ECB hiked rates by 250bps in under a year, long-duration bond portfolios fell 20–25%. Duration is one of the most practical risk measures in fixed income — it tells you your interest rate exposure immediately."'},
+  {id:'am7',cat:'Portfolio & markets',q:'What is your current market view? Defend a macro thesis.',tag:'pitch',source:'M&I, Financial Edge, Student Room',
+   intuition:'Interviewers want to see that you follow markets daily, have a formed opinion, and can defend it. The view does not need to be contrarian — it needs to be well-reasoned and specific.',
+   technical:'Structure: (1) the thesis in one sentence; (2) the 2–3 data points that support it; (3) the key risk that would invalidate it; (4) how you would express it in a portfolio. Example in 2025 context: "I am cautious on European investment-grade credit. Spreads are near historic tights, yet corporate fundamentals are softening with slowing GDP in Germany. The carry does not compensate for the spread widening risk if recession materialises. I would shorten duration and move up in quality to government bonds."',
+   interview:'Always have a live, current thesis prepared. Check ECB meeting minutes, PMI data, and earnings trends in the week before your interview.'},
+  {id:'am8',cat:'Risk & portfolio theory',q:'Explain Modern Portfolio Theory and the efficient frontier.',tag:'hard',source:'M&I, WSO',
+   intuition:'Markowitz showed that combining imperfectly correlated assets reduces risk without sacrificing expected return. Diversification is the only free lunch in finance. The efficient frontier is the line of portfolios with the maximum return for a given level of risk.',
+   technical:'MPT assumes: investors are rational, markets are efficient, returns are normally distributed. Key insight: portfolio risk is not the average of individual asset risks — it depends on correlations. A portfolio of two assets with −1 correlation has zero variance. Efficient frontier: plotting all possible portfolios in risk/return space, the frontier is the northwest boundary. Capital Market Line adds the risk-free asset — the optimal risky portfolio is the tangency portfolio (maximises Sharpe). Criticisms: correlations are unstable (go to 1 in crises), returns are not normal, investors are not rational.',
+   interview:'"MPT is the foundation, but its assumptions break down in exactly the moments that matter — correlations spike to 1 in a crisis, precisely when you need diversification most. Robust portfolio construction uses stress scenarios and alternative risk measures alongside MPT."'},
+  {id:'am9',cat:'Risk & portfolio theory',q:'What is VaR and what are its limitations?',tag:'hard',source:'M&I, WSO',
+   intuition:'VaR (Value at Risk) answers: "with X% confidence, what is the maximum I can lose over Y days?" It is the industry standard risk measure. But it has a fundamental flaw: it tells you nothing about what happens in the worst X% of cases.',
+   technical:'Example: 1-day 99% VaR of €1M means: on 99% of days, you will not lose more than €1M. But on that 1% of days? VaR is silent. Calculation methods: historical simulation (use actual past returns), parametric (assume normal distribution — fast but wrong), Monte Carlo (flexible but slow). Limitations: (1) says nothing about tail losses beyond the threshold — CVaR (Conditional VaR) fixes this; (2) assumes normal distributions — real returns have fat tails; (3) models use historical data — rare events are not in the history; (4) VaR can be gamed — write options to collect premium, looks risk-free until the tail event; (5) false precision.',
+   interview:'"VaR is a floor, not a ceiling. I always look at Conditional VaR (Expected Shortfall) alongside it — it tells me the expected loss given that I am in the bad tail. Post-2008, UCITS funds in France are required to use more sophisticated risk measures than simple VaR for complex strategies."'},
+  {id:'am10',cat:'Risk & portfolio theory',q:'ETF — what is it? Physical vs synthetic replication?',tag:'tech',source:'M&I',
+   intuition:'An ETF is a fund that trades on an exchange like a stock, but holds a basket of underlying assets (usually tracking an index). It combines the diversification of a fund with the liquidity of a stock.',
+   technical:'Physical replication: ETF actually buys the underlying securities. Simple, transparent, no counterparty risk. Subcategory: full replication (buys all index components) vs optimised sampling (buys a representative subset). Synthetic replication: ETF uses a swap with a counterparty (usually a bank) to deliver the index return, without owning the securities. Pros: can access hard-to-replicate markets (commodities, emerging markets), often lower tracking error. Cons: counterparty risk — if the bank defaults, you are exposed. European UCITS rules: synthetic ETFs must post collateral, limiting counterparty risk to 10%.',
+   interview:'"For a French retail investor, I would always prefer physical replication for core holdings — it is simpler and there is no counterparty risk. Synthetic ETFs make sense for specific exposures that are hard to replicate physically, like certain commodity indices."'},
+  {id:'am11',cat:'Stock pitch',q:'Pitch me a large-cap European stock — buy or sell?',tag:'pitch',source:'M&I, Management Consulted, Student Room',
+   intuition:'An AM stock pitch is similar to ER but the framing is slightly different: you are making a portfolio allocation decision, not publishing a report. You need to show why this deserves a place in a diversified portfolio.',
+   technical:'Structure: (1) Company in 2 sentences. (2) Why it is interesting now — what has changed or what is the market missing? (3) Valuation — where is it trading vs history and peers? (4) Catalysts over 12–18 months. (5) Fit in a portfolio — what risk does it add or hedge? (6) Position size — how much would you put on and why? Interviewers will probe second and third level: "You say margins will recover — why doesn\'t the market believe that?" You must have a specific answer.',
+   interview:'Example: LVMH (MC FP). The market is pricing in prolonged Chinese consumer weakness. But China represents ~30% of sales and the structural growth of Asian luxury demand is intact — the softness is cyclical, not structural. On 2026 consensus earnings, LVMH trades at 18× PE, below its 5-year average of 22×. Catalyst: Chinese consumer confidence recovery. Risk: European consumer slowdown spreads.'},
+],
+sh:[
+  {id:'sh1',cat:'Financial statements',q:'€100M of debt issued — impact on all 3 statements?',tag:'core',source:'WSO (exact question mentioned)',
+   intuition:'Issuing debt means cash comes in (good for liquidity), but you take on an obligation. No profit impact on day 1 — interest cost only appears as you pay it over time.',
+   technical:'Income statement: no immediate impact on day 1. Interest expense will appear in future periods. Cash flow statement: €100M appears as a cash inflow in financing activities. Balance sheet: Cash increases €100M (assets); Long-term debt increases €100M (liabilities). Balance sheet still balances. Going forward: interest expense reduces net income, and debt repayments reduce both cash and debt on the balance sheet.',
+   interview:'"The key insight is there is no P&L impact on day 1 — only future interest costs. This is why leveraged companies can look profitable in the short term while building up a serious interest burden."'},
+  {id:'sh2',cat:'Financial statements',q:'EBIT vs EBITDA — difference and when to use each?',tag:'core',source:'CFI, WSO',
+   intuition:'EBIT is profit before interest and tax — it captures the operating profitability including the cost of your assets wearing out (depreciation). EBITDA adds back depreciation and amortisation — it approximates operating cash generation.',
+   technical:'EBIT = Revenue − COGS − Operating Expenses − D&A. Better for: comparing capital-intensive businesses because it captures the real cost of assets. EBITDA = EBIT + D&A. Better for: comparing businesses with different capital structures or asset ages; used in leveraged finance and M&A as a proxy for cash generation. EV/EBITDA is the most common acquisition multiple. Key: EBITDA is not cash flow — it ignores capex, working capital, and taxes.',
+   interview:'"I use EBIT when the comparison group has similar capital intensity, and EBITDA when I am doing an M&A deal or comparing companies with very different depreciation policies. But I always sanity-check EBITDA against actual free cash flow."'},
+  {id:'sh3',cat:'Financial statements',q:'Positive net income but negative operating cash flow — how?',tag:'hard',source:'WSO, CFI',
+   intuition:'Profit and cash are not the same thing. A company can look profitable on paper but be consuming cash rapidly if it is, say, giving generous credit terms to customers or building up inventory.',
+   technical:'Main reasons: (1) Working capital build-up — accounts receivable growing fast (recognise revenue before cash comes in), inventory increasing (cash goes out before recognised as COGS); (2) Large accruals — revenue recognised before cash received; (3) Aggressive revenue recognition. Example: fast-growing company with €20M net income but €30M increase in receivables → operating cash flow = −€10M. This is common in high-growth businesses and is a classic warning sign for analysts.',
+   interview:'"This is one of the most important concepts for spotting earnings quality problems. Consistent divergence between net income and operating cash flow is a red flag — it means the income statement may be flattering the reality."'},
+  {id:'sh4',cat:'Macro & markets',q:'If interest rates rise, what happens to equity valuations?',tag:'core',source:'WSO (exact question mentioned)',
+   intuition:'Higher rates make future cash flows worth less today (higher discount rate). They also make bonds more attractive relative to stocks. Both effects push equity valuations down.',
+   technical:'Two mechanisms: (1) DCF effect — in a DCF, WACC = cost of equity + cost of debt, weighted. Higher risk-free rate → higher WACC → lower present value of all future cash flows → lower intrinsic value. Effect is most severe for long-duration assets: growth stocks (cash flows far in the future) fall more than value stocks. (2) Relative value — bonds become more attractive at higher yields, pulling capital away from equities. (3) Earnings effect — higher rates increase interest expense, reducing EPS for leveraged companies; also slow economic growth.',
+   interview:'"The 2022 rate hiking cycle was a perfect illustration. The Nasdaq fell ~35% while energy stocks rose — exactly what theory predicts: long-duration growth stocks were hit hardest; commodity companies benefited from the inflationary environment that drove rates up."'},
+  {id:'sh5',cat:'Macro & markets',q:'Yield curve — what is it and what does an inversion signal?',tag:'tech',source:'M&I, WSO',
+   intuition:'The yield curve plots interest rates across different maturities — from 3-month T-bills to 30-year bonds. Normally it slopes upward: you get paid more for lending money for longer. When it inverts (short rates > long rates), something unusual is happening.',
+   technical:'Normal curve: long rates > short rates — reflects expected growth and inflation over time. Flat curve: transition signal. Inverted curve (2s10s < 0): short rates exceed long rates. This means the market expects rates to fall in the future (i.e., expects an economic slowdown or recession and the subsequent rate cuts). Historically, an inverted 2s10s has preceded every US recession with a 12–24 month lag. It inverted in 2022–2023. Mechanisms: banks borrow short and lend long — inversion compresses their margins, tightening credit.',
+   interview:'"An inverted curve is not a recession — it is a warning with a lag. The economy can run for 12–18 months after inversion before the slowdown materialises. The curve is the market pricing the future path of short rates."'},
+  {id:'sh6',cat:'Macro & markets',q:'What is a credit spread and what does it indicate?',tag:'tech',source:'WSO (with formula)',
+   intuition:'A credit spread is the extra yield a corporate bond pays above a risk-free government bond of the same maturity. It is the market\'s price for the risk that the company might not repay you.',
+   technical:'Credit spread = Corporate bond yield − Government bond yield (same maturity). Example: 5-year BNP Paribas bond yields 4.2%; 5-year French OAT yields 3.0% → spread = 120bps (1.2%). Wider spreads = more perceived risk (economic stress, company-specific issues). Spread compression = increased confidence. Investment-grade spreads (IG): typically 50–200bps over govvies. High yield (HY): 300–700bps. In a crisis (2008, 2020), HY spreads blew out to 1000–2000bps. The credit spread is also used in WACC calculation — cost of debt = risk-free rate + credit spread.',
+   interview:'"Credit spreads are a real-time fear gauge. In March 2020, IG spreads tripled in two weeks. The subsequent ECB intervention compressed them almost as fast — watching spreads tells you more about market stress than stock prices."'},
+  {id:'sh7',cat:'Behavioral',q:'Walk me through your resume.',tag:'core',source:'M&I, Financial Edge, WSO',
+   intuition:'This is not a question — it is an invitation to tell your story. Every detail should build towards: why you are sitting in this room, interviewing for this specific role, at this specific firm.',
+   technical:'Structure: Present → Past → Future. Start with where you are now (your current program or role). Go back to the key experiences that built your interest and skills. End with why this role is the logical next step. Rules: (1) 90 seconds maximum; (2) every point should be relevant to finance; (3) mention 1–2 genuine analytical experiences; (4) end with a specific reason why you want THIS firm.',
+   interview:'"Start strong: \'I am a second-year Master\'s student at [school], specialising in [track].\' End strong: \'This role at [firm] specifically interests me because of [specific strategy/team/portfolio company].\' The middle should show progression, not just job titles."'},
+  {id:'sh8',cat:'Behavioral',q:'Tell me about a time you made a decision with incomplete information.',tag:'core',source:'M&I, Financial Edge',
+   intuition:'Finance professionals make decisions under uncertainty constantly. This question tests whether you can structure your thinking, make a call, and reflect on the outcome — like an analyst or investor would.',
+   technical:'Use STAR (Situation, Task, Action, Result) but go further: add (5) what you would do differently. Good examples for finance: taking a view on a sector with limited data, making a buy/sell recommendation before an earnings release, allocating in a portfolio without full information on macro outlook. Show that you established decision criteria upfront, gathered what information you could, made a structured judgment, and monitored the result.',
+   interview:'"The key is showing that incomplete information did not paralyse you — you created a framework, identified the most critical unknowns, made the best decision you could, and updated as new information arrived. That is exactly how investment decisions work."'},
+  {id:'sh9',cat:'Behavioral',q:'What is your biggest weakness?',tag:'core',source:'M&I, Financial Edge',
+   intuition:'Interviewers know you are going to give a sanitised answer. The question tests self-awareness and honesty. A fake weakness (\'I work too hard\') is worse than a real one well-explained.',
+   technical:'Formula: (1) Name a real weakness that does not disqualify you for the role. (2) Show you are aware of it. (3) Show what you have done to address it. (4) Show the progress. Good examples for finance candidates: public speaking / presenting to senior people; tendency to over-research before deciding; impatience with slow processes. Avoid: "I am a perfectionist," "I work too hard," anything that is clearly a strength in disguise.',
+   interview:'"I tend to want to keep researching when I already have enough information to make a decision. I have been working on this by setting explicit decision deadlines — I give myself a time limit to gather information, then commit to a conclusion and defend it."'},
+]
+};
+
+const TRACK_NAMES = {er:'Equity Research',vc:'Venture Capital',am:'Asset Management',sh:'Cross-Track Fundamentals'};
+const AVATARS_COLORS = ['#7c6af7','#2dd4b0','#f5a62a','#f0705a','#4ade80','#e879aa','#4e8cff','#a594ff'];
+const COMPANY_TYPES_COLOR = {VC:'#2dd4b0',ER:'#7c6af7',AM:'#f5a62a',PE:'#f0705a',Other:'#8888a8'};
+
+// ═══════════════════════════ STATE ═══════════════════════════
+let state = {
+  studied: {},      // {qid: true}
+  qnotes: {},       // {qid: 'text'}
+  companies: [],    // [{id,name,type,status,stage,date,about,prep,contacts,color}]
+  streak: 0,
+  lastStudyDate: null,
+  studiedToday: 0
+};
+
+let currentTrack = 'er';
+let currentQid = null;
+let currentCoId = null;
+let currentFilter = 'all';
+let selectedColor = AVATARS_COLORS[0];
+
+function save(){localStorage.setItem('finprep_v2',JSON.stringify(state))}
+function load(){
+  const d=localStorage.getItem('finprep_v2');
+  if(d){try{state=JSON.parse(d)}catch(e){}}
+  checkStreak();
+}
+
+function checkStreak(){
+  const today=new Date().toDateString();
+  if(!state.lastStudyDate){return}
+  const last=new Date(state.lastStudyDate).toDateString();
+  const yesterday=new Date(Date.now()-86400000).toDateString();
+  if(last===today){/* same day, ok */}
+  else if(last===yesterday){/* yesterday, streak continues */}
+  else{state.streak=0;save()}
+  const todayStudied=Object.keys(state.studied).filter(id=>{
+    const ts=state.studied[id];
+    if(typeof ts==='number'){return new Date(ts).toDateString()===today}
+    return false;
+  }).length;
+  state.studiedToday=todayStudied;
+}
+
+// ═══════════════════════════ SCREENS ═══════════════════════════
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function goHome(){
+  renderHome();
+  show('home');
+}
+
+// ═══════════════════════════ HOME ═══════════════════════════
+function renderHome(){
+  // streak
+  document.getElementById('streak-val').innerHTML=`${state.streak} <small>days</small>`;
+  const todayCount=state.studiedToday||0;
+  const goal=5;
+  document.getElementById('studied-count').textContent=`${todayCount} studied today`;
+  document.getElementById('studied-goal').textContent=`goal: ${goal}`;
+  document.getElementById('streak-prog').style.width=Math.min(100,Math.round(todayCount/goal*100))+'%';
+
+  // track cards
+  Object.keys(QUESTIONS).forEach(t=>{
+    const qs=QUESTIONS[t];
+    const done=qs.filter(q=>state.studied[q.id]).length;
+    const total=qs.length;
+    const pct=total?Math.round(done/total*100):0;
+    document.getElementById(`${t}-count`).textContent=`${done} / ${total} studied`;
+    document.getElementById(`${t}-prog`).style.width=pct+'%';
+  });
+
+  // companies list
+  const el=document.getElementById('companies-home-list');
+  if(!state.companies.length){
+    el.innerHTML=`<div class="empty-state"><div class="empty-icon">🏢</div><div class="empty-text">No companies yet.<br>Tap + to add your first.</div></div>`;
+    return;
+  }
+  el.innerHTML=state.companies.map(c=>`
+    <div class="company-card" onclick="openCoDet('${c.id}')">
+      <div class="company-avatar" style="background:${c.color||'#7c6af7'}">${initials(c.name)}</div>
+      <div class="company-info">
+        <div class="company-name">${c.name}</div>
+        <div class="company-meta">
+          <span class="status-pill status-${c.status}">${c.status}</span>
+          ${c.stage?`<span style="font-size:11px;color:var(--text3)">${c.stage}</span>`:''}
+          ${c.date?`<span class="company-date">${fmtDate(c.date)}</span>`:''}
+        </div>
+      </div>
+      <span class="company-arrow">›</span>
+    </div>`).join('');
+}
+
+function initials(name){return name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)||'?'}
+function fmtDate(d){if(!d)return '';try{const dt=new Date(d+'T12:00:00');return dt.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}catch(e){return d}}
+
+// ═══════════════════════════ QUESTION BANK ═══════════════════════════
+function openTrack(t){
+  currentTrack=t;
+  currentFilter='all';
+  document.getElementById('qbank-title').textContent=TRACK_NAMES[t];
+  renderFilterPills();
+  renderQList();
+  show('qbank');
+}
+
+function renderFilterPills(){
+  const cats=['all',...new Set(QUESTIONS[currentTrack].map(q=>q.cat))];
+  document.getElementById('filter-pills').innerHTML=cats.map(c=>`
+    <div class="filter-pill ${c===currentFilter?'active':''}" onclick="setFilter('${c}')">${c==='all'?'All':c}</div>
+  `).join('');
+}
+
+function setFilter(f){
+  currentFilter=f;
+  document.querySelectorAll('.filter-pill').forEach(p=>{
+    p.classList.toggle('active',p.textContent===(f==='all'?'All':f));
+  });
+  renderQList();
+}
+
+function renderQList(){
+  const qs=QUESTIONS[currentTrack].filter(q=>currentFilter==='all'||q.cat===currentFilter);
+  const byCat={};
+  qs.forEach(q=>{if(!byCat[q.cat])byCat[q.cat]=[];byCat[q.cat].push(q)});
+  let html='';
+  Object.entries(byCat).forEach(([cat,items])=>{
+    if(currentFilter==='all')html+=`<div class="cat-divider">${cat}</div>`;
+    items.forEach(q=>{
+      const done=!!state.studied[q.id];
+      html+=`<div class="q-item ${done?'studied':''}" onclick="openQ('${q.id}')">
+        <div class="q-check"><span class="q-check-icon">✓</span></div>
+        <div class="q-body">
+          <div class="q-text">${q.q}</div>
+          <div class="q-tags">
+            <span class="q-tag tag-${q.tag}">${q.tag}</span>
+            <span class="q-source">${q.source}</span>
+          </div>
+        </div>
+      </div>`;
+    });
+  });
+  document.getElementById('q-list').innerHTML=html;
+}
+
+// ═══════════════════════════ Q DETAIL ═══════════════════════════
+function openQ(qid){
+  const allQs=Object.values(QUESTIONS).flat();
+  const q=allQs.find(x=>x.id===qid);
+  if(!q)return;
+  currentQid=qid;
+  document.getElementById('qdetail-back-label').textContent=TRACK_NAMES[currentTrack]||'Back';
+  document.getElementById('qdetail-tags').innerHTML=`
+    <span class="q-tag tag-${q.tag}">${q.tag}</span>
+    <span class="q-tag" style="background:var(--bg4);color:var(--text3)">${q.cat}</span>`;
+  document.getElementById('qdetail-q').textContent=q.q;
+  document.getElementById('qdetail-source').textContent='Source: '+q.source;
+  document.getElementById('qdetail-body').innerHTML=`
+    <div class="answer-block intuition">
+      <div class="answer-block-label"><div class="dot"></div>Intuition first</div>
+      <p>${q.intuition}</p>
+    </div>
+    <div class="answer-block technical">
+      <div class="answer-block-label"><div class="dot"></div>Technical depth</div>
+      <p>${q.technical}</p>
+    </div>
+    <div class="answer-block interview">
+      <div class="answer-block-label"><div class="dot"></div>How to say it</div>
+      <p>${q.interview}</p>
+    </div>`;
+  const notes=state.qnotes[qid]||'';
+  document.getElementById('qdetail-notes').value=notes;
+  updateMarkBtn();
+  show('qdetail');
+}
+
+function closeQdetail(){
+  renderQList();
+  show('qbank');
+}
+
+function saveQNote(){
+  const v=document.getElementById('qdetail-notes').value;
+  if(v)state.qnotes[currentQid]=v;
+  else delete state.qnotes[currentQid];
+  save();
+}
+
+function updateMarkBtn(){
+  const done=!!state.studied[currentQid];
+  const btn=document.getElementById('mark-btn');
+  document.getElementById('mark-btn-icon').textContent=done?'✓':'✓';
+  document.getElementById('mark-btn-text').textContent=done?'Studied ✓':'Mark as studied';
+  btn.className=done?'mark-btn done':'mark-btn';
+}
+
+function toggleStudied(){
+  const done=!!state.studied[currentQid];
+  if(!done){
+    state.studied[currentQid]=Date.now();
+    // update streak
+    const today=new Date().toDateString();
+    const last=state.lastStudyDate?new Date(state.lastStudyDate).toDateString():null;
+    if(last!==today){
+      const yesterday=new Date(Date.now()-86400000).toDateString();
+      if(last===yesterday)state.streak=(state.streak||0)+1;
+      else if(!last)state.streak=1;
+      else state.streak=1;
+    }
+    state.lastStudyDate=new Date().toISOString();
+    state.studiedToday=(state.studiedToday||0)+1;
+    toast('Marked as studied 🎯');
+  } else {
+    delete state.studied[currentQid];
+    state.studiedToday=Math.max(0,(state.studiedToday||1)-1);
+    toast('Unmarked');
+  }
+  save();
+  updateMarkBtn();
+}
+
+// ═══════════════════════════ ADD COMPANY ═══════════════════════════
+function openAddCo(){
+  document.getElementById('co-name').value='';
+  document.getElementById('co-status').value='applied';
+  document.getElementById('co-stage').value='';
+  document.getElementById('co-date').value='';
+  selectedColor=AVATARS_COLORS[0];
+  renderColorPicker('color-picker');
+  show('addco');
+}
+function closeAddCo(){renderHome();show('home')}
+
+function renderColorPicker(pid){
+  document.getElementById(pid).innerHTML=AVATARS_COLORS.map(c=>`
+    <div class="color-swatch ${c===selectedColor?'selected':''}" style="background:${c}" onclick="pickColor('${c}','${pid}')">✓</div>
+  `).join('');
+}
+
+function pickColor(c,pid){
+  selectedColor=c;
+  renderColorPicker(pid);
+}
+
+function saveNewCo(){
+  const name=document.getElementById('co-name').value.trim();
+  if(!name){toast('Please enter a company name');return}
+  const co={
+    id:'co_'+Date.now(),
+    name,
+    type:document.getElementById('co-type').value,
+    status:document.getElementById('co-status').value,
+    stage:document.getElementById('co-stage').value,
+    date:document.getElementById('co-date').value,
+    about:'',prep:'',contacts:[],
+    color:selectedColor
+  };
+  state.companies.unshift(co);
+  save();
+  toast('Company added!');
+  renderHome();
+  show('home');
+}
+
+// ═══════════════════════════ COMPANY DETAIL ═══════════════════════════
+function openCoDet(id){
+  const co=state.companies.find(c=>c.id===id);
+  if(!co)return;
+  currentCoId=id;
+  document.getElementById('codet-avatar').textContent=initials(co.name);
+  document.getElementById('codet-avatar').style.background=co.color||'#7c6af7';
+  document.getElementById('codet-name').textContent=co.name;
+  document.getElementById('codet-type').textContent=co.type;
+  document.getElementById('codet-status').value=co.status||'applied';
+  document.getElementById('codet-stage').value=co.stage||'';
+  document.getElementById('codet-date').value=co.date||'';
+  document.getElementById('codet-about').value=co.about||'';
+  document.getElementById('codet-prep').value=co.prep||'';
+  renderContacts(co.contacts||[]);
+  show('codetail');
+}
+
+function closeCoDet(){renderHome();show('home')}
+
+function renderContacts(contacts){
+  const el=document.getElementById('codet-contacts');
+  if(!contacts.length){el.innerHTML='';return}
+  el.innerHTML=contacts.map((c,i)=>`
+    <div class="contact-item">
+      <div class="contact-av">${initials(c.name)}</div>
+      <div class="contact-info">
+        <div class="contact-name">${c.name}</div>
+        <div class="contact-role">${c.role||''}</div>
+      </div>
+      <div class="contact-del" onclick="removeContact(${i})">×</div>
+    </div>`).join('');
+}
+
+function addContact(){
+  const name=document.getElementById('codet-contact-name').value.trim();
+  const role=document.getElementById('codet-contact-role').value.trim();
+  if(!name)return;
+  const co=state.companies.find(c=>c.id===currentCoId);
+  if(!co)return;
+  if(!co.contacts)co.contacts=[];
+  co.contacts.push({name,role});
+  save();
+  renderContacts(co.contacts);
+  document.getElementById('codet-contact-name').value='';
+  document.getElementById('codet-contact-role').value='';
+}
+
+function removeContact(i){
+  const co=state.companies.find(c=>c.id===currentCoId);
+  if(!co)return;
+  co.contacts.splice(i,1);
+  save();
+  renderContacts(co.contacts);
+}
+
+function autoSaveCo(){
+  const co=state.companies.find(c=>c.id===currentCoId);
+  if(!co)return;
+  co.status=document.getElementById('codet-status').value;
+  co.stage=document.getElementById('codet-stage').value;
+  co.date=document.getElementById('codet-date').value;
+  co.about=document.getElementById('codet-about').value;
+  co.prep=document.getElementById('codet-prep').value;
+  save();
+}
+
+function saveCoDet(){
+  autoSaveCo();
+  toast('Saved!');
+}
+
+function deleteCo(){
+  if(!confirm('Delete this company?'))return;
+  state.companies=state.companies.filter(c=>c.id!==currentCoId);
+  save();
+  renderHome();
+  show('home');
+}
+
+// ═══════════════════════════ TOAST ═══════════════════════════
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+// ═══════════════════════════ INIT ═══════════════════════════
+load();
+renderHome();
+</script>
+</body>
+</html>
